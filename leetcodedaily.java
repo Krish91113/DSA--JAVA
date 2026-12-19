@@ -2844,3 +2844,21 @@ class Solution {
 //         return sum;
 //     }
 // }
+class Solution {
+    public boolean isPrefixString(String s, String[] words) {
+        int n=words.length;
+        int k=0;
+        for(int i=0;i<n;i++){
+            String a=words[i];
+            for(int j=0;j<a.length();j++){
+                if(k<s.length()){
+                if(s.charAt(k) == a.charAt(j)) k++; 
+                else return false;
+                }
+                else return false;
+            }
+            if(k==s.length()) break;
+        }
+        return k==s.length();
+    }
+}
